@@ -1,0 +1,19 @@
+[
+  {
+    "type": "normal",
+    "fileName": "profile-metro.svg",
+    "backgroundColor": "#0d0b09",
+    "foregroundColor": "#e8dcc4",
+    "strongColor": "#ffb347",
+    "weakColor": "#8a7a66",
+    "radarColor": "#d9583b",
+    "growingAnimation": true,
+    "contribColors": [
+      "#1f1813",
+      "#5a2e14",
+      "#9c3f1a",
+      "#d9702b",
+      "#ffb347"
+    ]
+  }
+]

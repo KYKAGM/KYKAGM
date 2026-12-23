@@ -1,137 +1,143 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="KYKAGM Developer Profile Terminal">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="KYKAGM Ranger field journal">
   <defs>
-    <linearGradient id="termBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00f5ff"/>
-      <stop offset="50%" stop-color="#9d4edd"/>
-      <stop offset="100%" stop-color="#ff2a85"/>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14100d"/>
+      <stop offset="100%" stop-color="#0b0908"/>
     </linearGradient>
-
-    <linearGradient id="headerBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="50%" stop-color="#13192b"/>
-      <stop offset="100%" stop-color="#1a1228"/>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1f17"/>
+      <stop offset="100%" stop-color="#1a140f"/>
     </linearGradient>
-
-    <radialGradient id="cornerCyan" cx="0%" cy="0%" r="55%">
-      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+    <radialGradient id="lampGlow" cx="0%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#ffb347" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
     </radialGradient>
-
-    <radialGradient id="cornerPink" cx="100%" cy="100%" r="55%">
-      <stop offset="0%" stop-color="#ff2a85" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#ff2a85" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter id="dotGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
       <feMerge>
-        <feMergeNode in="blur"/>
+        <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-
-    <clipPath id="termClip">
-      <rect x="2" y="2" width="896" height="326" rx="14"/>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.85  0 0 0 0 0.75  1.3 0 0 0 -0.5"/>
+    </filter>
+    <clipPath id="clip">
+      <rect x="0" y="0" width="900" height="330" rx="10"/>
     </clipPath>
+    <g id="trefoil">
+      <path d="M -1.5 -2.598 L -5 -8.66 A 10 10 0 0 1 5 -8.66 L 1.5 -2.598 A 3 3 0 0 0 -1.5 -2.598 Z"/>
+      <path d="M 3 0 L 10 0 A 10 10 0 0 1 5 8.66 L 1.5 2.598 A 3 3 0 0 0 3 0 Z"/>
+      <path d="M -1.5 2.598 L -5 8.66 A 10 10 0 0 1 -10 0 L -3 0 A 3 3 0 0 0 -1.5 2.598 Z"/>
+      <circle cx="0" cy="0" r="1.8"/>
+    </g>
   </defs>
 
   <style>
     .title {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.6px;
+      white-space: pre;
     }
     .code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       font-size: 15px;
       font-weight: 500;
+      white-space: pre;
     }
     .ln {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       font-size: 13px;
-      fill: #4b5563;
+      fill: #4a3f35;
     }
-    .kw { fill: #ff2a85; font-weight: 700; }
-    .id { fill: #00f5ff; font-weight: 700; }
-    .key { fill: #c084fc; }
-    .str { fill: #7ef9ff; }
-    .punct { fill: #8b949e; }
-    .ok { fill: #34d399; font-weight: 600; }
-    .cursor {
-      animation: blink 1.05s steps(1, end) infinite;
-    }
+    .kw { fill: #d9583b; font-weight: 700; }
+    .id { fill: #ffb347; font-weight: 700; }
+    .key { fill: #c9a66b; }
+    .str { fill: #e8dcc4; }
+    .punct { fill: #7a6e60; }
+    .ok { fill: #9bc53d; font-weight: 700; }
+    .cursor { animation: blink 1.05s steps(1, end) infinite; }
     @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+      0%, 49% { fill-opacity: 1; opacity: 1; }
+      50%, 100% { fill-opacity: 0; opacity: 0; }
+    }
+    .lamp { animation: lamp 4s infinite; }
+    @keyframes lamp {
+      0%, 30%, 34%, 100% { opacity: 1; }
+      32% { opacity: 0.3; }
     }
   </style>
 
-  <g clip-path="url(#termClip)">
-    <!-- Terminal body -->
-    <rect width="900" height="330" fill="#0a0e1a"/>
-    <rect width="900" height="330" fill="url(#cornerCyan)"/>
-    <rect width="900" height="330" fill="url(#cornerPink)"/>
+  <g clip-path="url(#clip)">
+    <rect width="900" height="330" fill="url(#panel)"/>
+    <rect width="900" height="330" fill="url(#lampGlow)"/>
 
-    <!-- Window title bar -->
-    <rect x="0" y="0" width="900" height="42" fill="url(#headerBg)"/>
-    <line x1="0" y1="42" x2="900" y2="42" stroke="#1f2a44" stroke-width="1.2"/>
+    <!-- Watermark trefoil -->
+    <g transform="translate(790 170) scale(8)" fill="#ffb347" opacity="0.04"><use href="#trefoil"/></g>
 
-    <!-- Glowing traffic-light dots -->
-    <circle cx="26" cy="21" r="6" fill="#ff2a85" filter="url(#dotGlow)"/>
-    <circle cx="48" cy="21" r="6" fill="#9d4edd" filter="url(#dotGlow)"/>
-    <circle cx="70" cy="21" r="6" fill="#00f5ff" filter="url(#dotGlow)"/>
+    <!-- Title bar -->
+    <rect x="0" y="0" width="900" height="42" fill="url(#bar)"/>
+    <line x1="0" y1="42" x2="900" y2="42" stroke="#3a2a1e" stroke-width="1.2"/>
 
-    <!-- Window title -->
-    <text x="450" y="25.5" text-anchor="middle" fill="#e6edf3" class="title">kykagm@cyberdeck: ~/profile.ts</text>
-    <text x="874" y="25.5" text-anchor="end" fill="#8b949e" class="title">TS &#8226; UTF-8</text>
+    <!-- Indicator lamps -->
+    <circle cx="26" cy="21" r="7" fill="#0b0908" stroke="#5a3a24" stroke-width="1.4"/>
+    <circle cx="26" cy="21" r="4.2" fill="#c0392b" filter="url(#glow)" class="lamp"/>
+    <circle cx="50" cy="21" r="7" fill="#0b0908" stroke="#5a3a24" stroke-width="1.4"/>
+    <circle cx="50" cy="21" r="4.2" fill="#e8913a" filter="url(#glow)"/>
+    <circle cx="74" cy="21" r="7" fill="#0b0908" stroke="#5a3a24" stroke-width="1.4"/>
+    <circle cx="74" cy="21" r="4.2" fill="#9bc53d" filter="url(#glow)"/>
 
-    <!-- Line number gutter divider -->
-    <line x1="52" y1="54" x2="52" y2="274" stroke="#1f2a44" stroke-width="1" opacity="0.8"/>
+    <text x="450" y="25.5" text-anchor="middle" fill="#e8dcc4" class="title">ranger@aurora: ~/field_journal.ts</text>
+    <g transform="translate(800 21) scale(0.7)" fill="#ffb347"><use href="#trefoil"/></g>
+    <text x="874" y="25.5" text-anchor="end" fill="#8a7a66" class="title">2036</text>
 
-    <!-- Line 1 -->
+    <line x1="52" y1="54" x2="52" y2="276" stroke="#2a211a" stroke-width="1"/>
+
     <text x="38" y="76" text-anchor="end" class="ln">01</text>
-    <text x="72" y="76" class="code"><tspan class="kw">const</tspan> <tspan class="id">developer</tspan> <tspan class="punct">=</tspan> <tspan class="punct">{</tspan></text>
+    <text x="72" y="76" class="code"><tspan class="kw">const</tspan> <tspan class="id">ranger</tspan> <tspan class="punct">=</tspan> <tspan class="punct">{</tspan></text>
 
-    <!-- Line 2 -->
     <text x="38" y="101" text-anchor="end" class="ln">02</text>
-    <text x="98" y="101" class="code"><tspan class="key">name</tspan><tspan class="punct">:</tspan>      <tspan class="str">"Kuandyk Sansyzbay"</tspan><tspan class="punct">,</tspan></text>
+    <text x="98" y="101" class="code"><tspan class="key">name</tspan><tspan class="punct">:</tspan>     <tspan class="str">"Kuandyk Sansyzbay"</tspan><tspan class="punct">,</tspan></text>
 
-    <!-- Line 3 -->
     <text x="38" y="126" text-anchor="end" class="ln">03</text>
-    <text x="98" y="126" class="code"><tspan class="key">handle</tspan><tspan class="punct">:</tspan>    <tspan class="str">"@KYKAGM"</tspan><tspan class="punct">,</tspan></text>
+    <text x="98" y="126" class="code"><tspan class="key">callsign</tspan><tspan class="punct">:</tspan> <tspan class="str">"@KYKAGM"</tspan><tspan class="punct">,</tspan></text>
 
-    <!-- Line 4 -->
     <text x="38" y="151" text-anchor="end" class="ln">04</text>
-    <text x="98" y="151" class="code"><tspan class="key">role</tspan><tspan class="punct">:</tspan>      <tspan class="str">"Full-Stack &amp; Python Developer"</tspan><tspan class="punct">,</tspan></text>
+    <text x="98" y="151" class="code"><tspan class="key">role</tspan><tspan class="punct">:</tspan>     <tspan class="str">"Full-Stack &amp; Python Developer"</tspan><tspan class="punct">,</tspan></text>
 
-    <!-- Line 5 -->
     <text x="38" y="176" text-anchor="end" class="ln">05</text>
-    <text x="98" y="176" class="code"><tspan class="key">focus</tspan><tspan class="punct">:</tspan>     <tspan class="punct">[</tspan><tspan class="str">"Web Apps"</tspan><tspan class="punct">, </tspan><tspan class="str">"Backend &amp; Bots"</tspan><tspan class="punct">, </tspan><tspan class="str">"AI &amp; Data"</tspan><tspan class="punct">],</tspan></text>
+    <text x="98" y="176" class="code"><tspan class="key">loadout</tspan><tspan class="punct">:</tspan>  <tspan class="punct">[</tspan><tspan class="str">"Web Apps"</tspan><tspan class="punct">, </tspan><tspan class="str">"Backend &amp; Bots"</tspan><tspan class="punct">, </tspan><tspan class="str">"AI &amp; Data"</tspan><tspan class="punct">],</tspan></text>
 
-    <!-- Line 6 -->
     <text x="38" y="201" text-anchor="end" class="ln">06</text>
-    <text x="98" y="201" class="code"><tspan class="key">stack</tspan><tspan class="punct">:</tspan>     <tspan class="punct">[</tspan><tspan class="str">"Python"</tspan><tspan class="punct">, </tspan><tspan class="str">"TypeScript"</tspan><tspan class="punct">, </tspan><tspan class="str">"React"</tspan><tspan class="punct">, </tspan><tspan class="str">"Next.js"</tspan><tspan class="punct">, </tspan><tspan class="str">"Node.js"</tspan><tspan class="punct">],</tspan></text>
+    <text x="98" y="201" class="code"><tspan class="key">arsenal</tspan><tspan class="punct">:</tspan>  <tspan class="punct">[</tspan><tspan class="str">"Python"</tspan><tspan class="punct">, </tspan><tspan class="str">"TypeScript"</tspan><tspan class="punct">, </tspan><tspan class="str">"React"</tspan><tspan class="punct">, </tspan><tspan class="str">"Next.js"</tspan><tspan class="punct">, </tspan><tspan class="str">"Node.js"</tspan><tspan class="punct">],</tspan></text>
 
-    <!-- Line 7 -->
     <text x="38" y="226" text-anchor="end" class="ln">07</text>
-    <text x="98" y="226" class="code"><tspan class="key">currently</tspan><tspan class="punct">:</tspan> <tspan class="str">"Building scalable web apps, smart bots &amp; AI tools"</tspan><tspan class="punct">,</tspan></text>
+    <text x="98" y="226" class="code"><tspan class="key">mission</tspan><tspan class="punct">:</tspan>  <tspan class="str">"Building scalable web apps, smart bots &amp; AI tools"</tspan><tspan class="punct">,</tspan></text>
 
-    <!-- Line 8 -->
     <text x="38" y="251" text-anchor="end" class="ln">08</text>
-    <text x="98" y="251" class="code"><tspan class="key">status</tspan><tspan class="punct">:</tspan>    <tspan class="ok">"ONLINE // Ready to ship"</tspan></text>
+    <text x="98" y="251" class="code"><tspan class="key">status</tspan><tspan class="punct">:</tspan>   <tspan class="ok">"ON THE AURORA // Ready to ship"</tspan></text>
 
-    <!-- Line 9 -->
     <text x="38" y="274" text-anchor="end" class="ln">09</text>
     <text x="72" y="274" class="code"><tspan class="punct">};</tspan></text>
 
-    <!-- Subtle bottom status prompt bar -->
-    <line x1="24" y1="292" x2="876" y2="292" stroke="#1f2a44" stroke-width="1" opacity="0.65"/>
-    <text x="28" y="314" class="title"><tspan fill="#00f5ff">kykagm@cyberdeck</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#9d4edd">~$</tspan> <tspan fill="#e6edf3">run --mode=build</tspan></text>
-    <rect x="342" y="302" width="9" height="14" rx="1.5" fill="#00f5ff" class="cursor" filter="url(#dotGlow)"/>
-    <text x="874" y="314" text-anchor="end" fill="#ff2a85" class="title">READY &#9679;</text>
+    <line x1="24" y1="292" x2="876" y2="292" stroke="#2a211a" stroke-width="1"/>
+    <text x="28" y="314" class="title"><tspan fill="#ffb347">ranger@aurora</tspan><tspan fill="#7a6e60">:</tspan><tspan fill="#d9583b">~$</tspan> <tspan fill="#e8dcc4">./depart --to=next-station</tspan></text>
+    <text x="28" y="314" class="title cursor"><tspan fill="#ffb347" fill-opacity="0">ranger@aurora:~$ ./depart --to=next-station </tspan><tspan fill="#ffb347">█</tspan></text>
+    <text x="874" y="314" text-anchor="end" fill="#9bc53d" class="title">FILTER OK ●</text>
+
+    <rect width="900" height="330" filter="url(#grain)" opacity="0.06"/>
   </g>
 
-  <!-- Gradient neon border -->
-  <rect x="1.5" y="1.5" width="897" height="327" rx="14" fill="none" stroke="url(#termBorder)" stroke-width="2" opacity="0.9"/>
+  <!-- Riveted metal frame -->
+  <rect x="1" y="1" width="898" height="328" rx="10" fill="none" stroke="#5a3a24" stroke-width="2"/>
+  <g fill="#6b4a30">
+    <circle cx="10" cy="52" r="2"/>
+    <circle cx="890" cy="52" r="2"/>
+    <circle cx="10" cy="320" r="2"/>
+    <circle cx="890" cy="320" r="2"/>
+  </g>
 </svg>
