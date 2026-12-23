@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="28" viewBox="0 0 1200 28" role="presentation">
+  <defs>
+    <linearGradient id="laserLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#00f5ff" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#9d4edd" stop-opacity="1"/>
+      <stop offset="82%" stop-color="#ff2a85" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ff2a85" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="diamondFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="50%" stop-color="#9d4edd"/>
+      <stop offset="100%" stop-color="#ff2a85"/>
+    </linearGradient>
+    <filter id="neonBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .pulse {
+      animation: diamondPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes diamondPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <!-- Main horizontal laser hairline -->
+  <line x1="40" y1="14" x2="1160" y2="14" stroke="url(#laserLine)" stroke-width="2" filter="url(#neonBlur)"/>
+
+  <!-- Flanking HUD ticks -->
+  <g stroke="#00f5ff" stroke-width="1.5" opacity="0.7">
+    <line x1="548" y1="9" x2="548" y2="19"/>
+    <line x1="560" y1="11" x2="560" y2="17"/>
+    <line x1="572" y1="12" x2="572" y2="16"/>
+  </g>
+  <g stroke="#ff2a85" stroke-width="1.5" opacity="0.7">
+    <line x1="628" y1="12" x2="628" y2="16"/>
+    <line x1="640" y1="11" x2="640" y2="17"/>
+    <line x1="652" y1="9" x2="652" y2="19"/>
+  </g>
+
+  <!-- Center cyber diamond emblem -->
+  <polygon points="600,3 614,14 600,25 586,14" fill="#0d1117" stroke="url(#diamondFill)" stroke-width="1.8" filter="url(#neonBlur)"/>
+  <polygon points="600,8 608,14 600,20 592,14" fill="url(#diamondFill)" class="pulse" filter="url(#neonBlur)"/>
+</svg>

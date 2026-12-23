@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="Footer wave">
+  <defs>
+    <linearGradient id="waveCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#9d4edd" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00f5ff" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="waveViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#ff2a85" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="wavePink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff2a85" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#00f5ff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ff2a85" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="strokeCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#00f5ff" stop-opacity="0.85"/>
+      <stop offset="75%" stop-color="#ff2a85" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ff2a85" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="waveClip">
+      <rect width="1200" height="120" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .wave-a {
+      animation: driftA 12s linear infinite;
+    }
+    .wave-b {
+      animation: driftB 16s linear infinite;
+    }
+    .wave-c {
+      animation: driftA 20s linear infinite reverse;
+    }
+    @keyframes driftA {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-600px); }
+    }
+    @keyframes driftB {
+      0% { transform: translateX(-600px); }
+      100% { transform: translateX(0px); }
+    }
+    .caption {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+    }
+  </style>
+
+  <g clip-path="url(#waveClip)">
+    <rect width="1200" height="120" fill="#0d1117" fill-opacity="0"/>
+
+    <!-- Layer 1: Cyan -->
+    <path class="wave-a" fill="url(#waveCyan)" stroke="url(#strokeCyan)" stroke-width="1"
+          d="M 0 58 Q 150 22 300 58 T 600 58 T 900 58 T 1200 58 T 1500 58 T 1800 58 L 1800 120 L 0 120 Z"/>
+
+    <!-- Layer 2: Violet -->
+    <path class="wave-b" fill="url(#waveViolet)"
+          d="M 0 70 Q 150 40 300 70 T 600 70 T 900 70 T 1200 70 T 1500 70 T 1800 70 L 1800 120 L 0 120 Z"/>
+
+    <!-- Layer 3: Magenta -->
+    <path class="wave-c" fill="url(#wavePink)"
+          d="M 0 82 Q 150 58 300 82 T 600 82 T 900 82 T 1200 82 T 1500 82 T 1800 82 L 1800 120 L 0 120 Z"/>
+
+    <!-- Centered crisp caption -->
+    <text x="600" y="96" text-anchor="middle" fill="#e6edf3" class="caption">// THANKS FOR VISITING &#8212; STAY CURIOUS, KEEP SHIPPING //</text>
+  </g>
+</svg>

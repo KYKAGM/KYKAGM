@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Kuandyk Sansyzbay - KYKAGM Cyberpunk Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070e"/>
+      <stop offset="48%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow" cx="22%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="magentaGlow" cx="80%" cy="32%" r="45%">
+      <stop offset="0%" stop-color="#ff2a85" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff2a85" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="violetGlow" cx="50%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="neonBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="50%" stop-color="#9d4edd"/>
+      <stop offset="100%" stop-color="#ff2a85"/>
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6edf3"/>
+      <stop offset="35%" stop-color="#9ffbff"/>
+      <stop offset="68%" stop-color="#e6edf3"/>
+      <stop offset="100%" stop-color="#ffc1de"/>
+    </linearGradient>
+
+    <linearGradient id="horizonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00f5ff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="pillBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#9d4edd" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ff2a85" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <filter id="glowSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glowStrong" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="frameClip">
+      <rect x="2" y="2" width="1196" height="316" rx="16"/>
+    </clipPath>
+
+    <pattern id="microLines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#00f5ff" fill-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .hud {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+    .title-main {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: 5px;
+    }
+    .subtitle {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 3px;
+    }
+    .pill-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .trace-pulse {
+      stroke-dasharray: 44 210;
+      animation: dashFlow 4.2s linear infinite;
+    }
+    .trace-pulse-rev {
+      stroke-dasharray: 38 190;
+      animation: dashFlowRev 4.8s linear infinite;
+    }
+    .trace-pulse-slow {
+      stroke-dasharray: 28 160;
+      animation: dashFlow 5.6s linear infinite;
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 254; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dashFlowRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 228; }
+    }
+    .scan-bar {
+      animation: scanSweep 5.5s ease-in-out infinite;
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-48px); opacity: 0; }
+      12% { opacity: 0.9; }
+      88% { opacity: 0.9; }
+      100% { transform: translateY(330px); opacity: 0; }
+    }
+    .glitch-cyan {
+      animation: glitchCyan 6s infinite;
+    }
+    .glitch-magenta {
+      animation: glitchMagenta 6s infinite;
+    }
+    @keyframes glitchCyan {
+      0%, 84%, 100% { transform: translate(0, 0); opacity: 0; }
+      86% { transform: translate(-4px, -1px); opacity: 0.72; }
+      88% { transform: translate(3px, 1px); opacity: 0.45; }
+      90% { transform: translate(-2px, 0); opacity: 0.6; }
+      92% { transform: translate(0, 0); opacity: 0; }
+    }
+    @keyframes glitchMagenta {
+      0%, 84%, 100% { transform: translate(0, 0); opacity: 0; }
+      86% { transform: translate(4px, 1px); opacity: 0.72; }
+      88% { transform: translate(-3px, -1px); opacity: 0.5; }
+      90% { transform: translate(2px, 0); opacity: 0.55; }
+      92% { transform: translate(0, 0); opacity: 0; }
+    }
+    .pulse-dot {
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .node-blink {
+      animation: nodeGlow 3s ease-in-out infinite;
+    }
+    @keyframes nodeGlow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <!-- Main clipped canvas -->
+  <g clip-path="url(#frameClip)">
+    <rect width="1200" height="320" fill="url(#bgGrad)"/>
+    <rect width="1200" height="320" fill="url(#cyanGlow)"/>
+    <rect width="1200" height="320" fill="url(#magentaGlow)"/>
+    <rect width="1200" height="320" fill="url(#violetGlow)"/>
+
+    <!-- Perspective neon grid at bottom -->
+    <g stroke="url(#horizonGrad)" stroke-width="1" opacity="0.55">
+      <!-- Horizontal horizon lines -->
+      <line x1="0" y1="228" x2="1200" y2="228" stroke="#00f5ff" stroke-opacity="0.35" stroke-width="1.2"/>
+      <line x1="0" y1="238" x2="1200" y2="238" stroke="#9d4edd" stroke-opacity="0.28"/>
+      <line x1="0" y1="252" x2="1200" y2="252" stroke="#9d4edd" stroke-opacity="0.32"/>
+      <line x1="0" y1="270" x2="1200" y2="270" stroke="#00f5ff" stroke-opacity="0.26"/>
+      <line x1="0" y1="294" x2="1200" y2="294" stroke="#ff2a85" stroke-opacity="0.24"/>
+
+      <!-- Converging perspective rays from center horizon -->
+      <line x1="600" y1="228" x2="-120" y2="320"/>
+      <line x1="600" y1="228" x2="60" y2="320"/>
+      <line x1="600" y1="228" x2="220" y2="320"/>
+      <line x1="600" y1="228" x2="355" y2="320"/>
+      <line x1="600" y1="228" x2="480" y2="320"/>
+      <line x1="600" y1="228" x2="600" y2="320"/>
+      <line x1="600" y1="228" x2="720" y2="320"/>
+      <line x1="600" y1="228" x2="845" y2="320"/>
+      <line x1="600" y1="228" x2="980" y2="320"/>
+      <line x1="600" y1="228" x2="1140" y2="320"/>
+      <line x1="600" y1="228" x2="1320" y2="320"/>
+    </g>
+
+    <!-- Soft ambient horizon glow line -->
+    <line x1="120" y1="228" x2="1080" y2="228" stroke="url(#neonBorder)" stroke-width="1.5" opacity="0.55" filter="url(#glowSoft)"/>
+
+    <!-- Left circuit traces -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 92 H 96 L 126 122 H 210" stroke="#1f2a44" stroke-width="1.8"/>
+      <path d="M 0 140 H 72 L 106 174 H 178" stroke="#1f2a44" stroke-width="1.6"/>
+      <path d="M 0 198 H 134 L 160 172 H 212" stroke="#1f2a44" stroke-width="1.5"/>
+
+      <path d="M 0 92 H 96 L 126 122 H 210" stroke="#00f5ff" stroke-width="2" class="trace-pulse" filter="url(#glowSoft)"/>
+      <path d="M 0 140 H 72 L 106 174 H 178" stroke="#9d4edd" stroke-width="1.8" class="trace-pulse-slow" filter="url(#glowSoft)"/>
+      <path d="M 0 198 H 134 L 160 172 H 212" stroke="#ff2a85" stroke-width="1.8" class="trace-pulse-rev" filter="url(#glowSoft)"/>
+
+      <circle cx="210" cy="122" r="3.5" fill="#00f5ff" class="node-blink" filter="url(#glowSoft)"/>
+      <circle cx="178" cy="174" r="3" fill="#9d4edd" class="node-blink"/>
+      <circle cx="212" cy="172" r="3" fill="#ff2a85" class="node-blink"/>
+    </g>
+
+    <!-- Right circuit traces -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 1200 92 H 1104 L 1074 122 H 990" stroke="#1f2a44" stroke-width="1.8"/>
+      <path d="M 1200 140 H 1128 L 1094 174 H 1022" stroke="#1f2a44" stroke-width="1.6"/>
+      <path d="M 1200 198 H 1066 L 1040 172 H 988" stroke="#1f2a44" stroke-width="1.5"/>
+
+      <path d="M 1200 92 H 1104 L 1074 122 H 990" stroke="#ff2a85" stroke-width="2" class="trace-pulse" filter="url(#glowSoft)"/>
+      <path d="M 1200 140 H 1128 L 1094 174 H 1022" stroke="#00f5ff" stroke-width="1.8" class="trace-pulse-slow" filter="url(#glowSoft)"/>
+      <path d="M 1200 198 H 1066 L 1040 172 H 988" stroke="#9d4edd" stroke-width="1.8" class="trace-pulse-rev" filter="url(#glowSoft)"/>
+
+      <circle cx="990" cy="122" r="3.5" fill="#ff2a85" class="node-blink" filter="url(#glowSoft)"/>
+      <circle cx="1022" cy="174" r="3" fill="#00f5ff" class="node-blink"/>
+      <circle cx="988" cy="172" r="3" fill="#9d4edd" class="node-blink"/>
+    </g>
+
+    <!-- Center subtle backing halo behind title -->
+    <ellipse cx="600" cy="148" rx="340" ry="74" fill="#05070e" opacity="0.48"/>
+
+    <!-- Corner HUD brackets -->
+    <g stroke="#00f5ff" stroke-width="2" fill="none" opacity="0.85">
+      <path d="M 24 44 V 24 H 52"/>
+      <path d="M 1148 24 H 1176 V 44" stroke="#ff2a85"/>
+      <path d="M 24 276 V 296 H 52" stroke="#9d4edd"/>
+      <path d="M 1148 296 H 1176 V 276" stroke="#00f5ff"/>
+    </g>
+
+    <!-- Corner HUD telemetry text -->
+    <text x="44" y="46" fill="#00f5ff" class="hud">[ SYS.ONLINE // KYKAGM ]</text>
+    <text x="1156" y="46" text-anchor="end" fill="#ff2a85" class="hud">CYBERDECK // v2.6</text>
+    <text x="44" y="286" fill="#8b949e" class="hud">FULLSTACK &#8226; PYTHON &#8226; AI</text>
+    <g transform="translate(1018, 282)">
+      <circle cx="0" cy="-4" r="3.5" fill="#00f5ff" class="pulse-dot" filter="url(#glowSoft)"/>
+      <text x="12" y="0" fill="#00f5ff" class="hud">STATUS: ACTIVE</text>
+    </g>
+
+    <!-- Subtle top label above main name -->
+    <text x="600" y="96" text-anchor="middle" fill="#9d4edd" class="hud" opacity="0.95">&lt; INITIALIZING DEVELOPER PROFILE /&gt;</text>
+
+    <!-- Main centerpiece title with subtle chromatic glitch -->
+    <text x="600" y="156" text-anchor="middle" fill="#00f5ff" class="title-main glitch-cyan" aria-hidden="true">KUANDYK SANSYZBAY</text>
+    <text x="600" y="156" text-anchor="middle" fill="#ff2a85" class="title-main glitch-magenta" aria-hidden="true">KUANDYK SANSYZBAY</text>
+    <text x="600" y="156" text-anchor="middle" fill="url(#titleGrad)" class="title-main" filter="url(#glowSoft)">KUANDYK SANSYZBAY</text>
+
+    <!-- Accent hairline below name -->
+    <line x1="330" y1="176" x2="870" y2="176" stroke="url(#neonBorder)" stroke-width="2" opacity="0.9"/>
+
+    <!-- Subtitle -->
+    <text x="600" y="206" text-anchor="middle" fill="#e6edf3" class="subtitle" opacity="0.92">@KYKAGM  //  FULL-STACK  &#8226;  PYTHON  &#8226;  AI &amp; BOTS</text>
+
+    <!-- Glowing status pill -->
+    <g transform="translate(415, 238)">
+      <rect x="0" y="0" width="370" height="36" rx="18" fill="#0a0e1a" fill-opacity="0.88" stroke="url(#neonBorder)" stroke-width="1.5"/>
+      <rect x="0" y="0" width="370" height="36" rx="18" fill="url(#pillBg)"/>
+      <circle cx="24" cy="18" r="4.5" fill="#00f5ff" class="pulse-dot" filter="url(#glowStrong)"/>
+      <text x="197" y="22.5" text-anchor="middle" fill="#e6edf3" class="pill-text">OPEN TO COLLAB &amp; COOL PROJECTS</text>
+    </g>
+
+    <!-- Scanline texture & moving radar sweep -->
+    <rect width="1200" height="320" fill="url(#microLines)"/>
+    <rect x="0" y="0" width="1200" height="44" fill="url(#scanGrad)" class="scan-bar"/>
+  </g>
+
+  <!-- Crisp outer neon frame -->
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="16" fill="none" stroke="url(#neonBorder)" stroke-width="2" opacity="0.85"/>
+</svg>
